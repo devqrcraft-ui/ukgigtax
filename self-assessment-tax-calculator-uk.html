@@ -65,7 +65,7 @@
   </div>
     <label class="toggle" for="first">
     <input type="checkbox" id="first">
-    <span>This is my first Self Assessment return<br><span class="hint">First-year filers do not make payments on account.</span></span>
+    <span>This is my first Self Assessment return<br><span class="hint">If you made no payments on account last year (usually your first return), January includes your full bill plus the first payment on account.</span></span>
   </label>
     <label class="toggle" for="source">
     <input type="checkbox" id="source">
@@ -106,7 +106,7 @@
       <tr><td>&pound;50,271 &ndash; &pound;125,140</td><td class="ac">40%</td><td class="ac">2%</td></tr>
       <tr><td>Above &pound;125,140</td><td class="ac">45%</td><td class="ac">2%</td></tr>
       </tbody></table></div></div></div><div class="sec"><p class="sec-lbl">Payments on account</p><h2>Why you may pay twice in January</h2><div class="prose"><p>If your tax bill is over &pound;1,000 and less than 80% is collected at source, HMRC asks for two <strong>payments on account</strong>. Each is half of your previous year&rsquo;s bill. The first is due on <strong>31 January</strong> and the second on <strong>31 July</strong>.</p>
-      <p>On 31 January 2028 you pay the balancing amount for 2026/27 <em>plus</em> the first payment on account for 2027/28. That is why the January figure is larger than the July figure. If your profit falls, you can ask HMRC to reduce your payments on account.</p></div></div><div class="sec"><p class="sec-lbl">Deadlines</p><h2>Key dates for the 2026/27 return</h2><div class="prose"><div class="tbl-wrap"><table class="rt"><thead><tr><th>Date</th><th>What is due</th></tr></thead><tbody>
+      <p>On 31 January 2028 you pay the balancing amount for 2026/27 <em>plus</em> the first payment on account for 2027/28. That is why the January figure is often larger than the July figure. If your profit falls, you can ask HMRC to reduce your payments on account.</p></div></div><div class="sec"><p class="sec-lbl">Deadlines</p><h2>Key dates for the 2026/27 return</h2><div class="prose"><div class="tbl-wrap"><table class="rt"><thead><tr><th>Date</th><th>What is due</th></tr></thead><tbody>
       <tr><td>5 October 2027</td><td>Register for Self Assessment if you are new</td></tr>
       <tr><td>31 October 2027</td><td>Paper return deadline</td></tr>
       <tr><td>31 January 2028</td><td>Online return, balancing payment and first payment on account</td></tr>
@@ -170,9 +170,9 @@ function calc(focus){
   const tax=Math.max(0,UKTax.incomeTax(totalIncome,region)-UKTax.incomeTax(other,region));
   const ni=UKTax.class4(profit);
   const total=tax+ni;
-  const poaApplies=total>=1000&&!first&&!source;
+  const poaApplies=total>=1000&&!source;
   const poa=poaApplies?total/2:0;
-  const jan=total+poa;
+  const jan=poaApplies&&!first?poa:total+poa;
   const jul=poa;
   const monthly=total/12;
   const rate=profit>0?total/profit*100:0;
@@ -188,7 +188,7 @@ function calc(focus){
   document.getElementById('r-monthly').textContent=UKTax.money(monthly)+' / mo';
   document.getElementById('r-rate').textContent=rate.toFixed(1)+'%';
   document.getElementById('r-note').textContent=poaApplies
-    ?'The 31 January payment includes the balancing amount plus the first payment on account for 2027/28.'
+    ?(first?'The 31 January 2028 payment is your 2026/27 bill plus the first payment on account for 2027/28. The 31 July payment is the second payment on account.':'This assumes your 2025/26 bill was about the same, so you owe no balancing payment: the 31 January 2028 payment is the first payment on account for 2027/28 and 31 July 2028 is the second. If your 2025/26 bill was lower you will also owe a balancing payment in January; if it was higher you can ask HMRC to reduce your payments on account.')
     :'No payments on account are included. They usually apply when the bill is £1,000+ and less than 80% is collected at source.';
   last={profit:profit,other:other,totalIncome:totalIncome,tax:tax,ni:ni,total:total,poa:poa,poaApplies:poaApplies,jan:jan,jul:jul,monthly:monthly,rate:rate,region:region};
   saveParams();
